@@ -1868,7 +1868,10 @@ paths:
         - BearerAuth: []
       tags:
         - Absences
-      description: Fetches absence periods for absences with **time unit** set to **days**. The result can be `paginated` and `filtered` by period and/or specific employee/employees. The result contains a list of absence periods.
+      description: |-
+        Fetches absence periods for absences with **time unit** set to **days**. The result can be `paginated` and `filtered` by period and/or specific employee/employees. The result contains a list of absence periods.
+
+        **Note:** The results are eventually consistent. A time-off that was just created, changed or deleted may take a moment to show up in this list. To get a time-off you just created, use the response of **Create a Time-Off** instead of listing right after it.
       summary: List Time-Offs
       parameters:
         - name: start_date
@@ -1888,14 +1891,14 @@ paths:
         - name: updated_from
           in: query
           required: false
-          description: Query the periods that created or modified from the date `updated_from`. It is inclusive, so all the periods created or modified from the beginning of the `updated_from` will be included in the results
+          description: Query the periods that created or modified from the date `updated_from` (format `YYYY-MM-DD`). It is inclusive, so all the periods created or modified from the beginning of the `updated_from` will be included in the results. For regular syncs, pass the date of your last sync (or one day earlier), so that recent changes are not missed.
           schema:
             type: string
             format: date
         - name: updated_to
           in: query
           required: false
-          description: Query the periods that created or modified until the date `updated_to`. It is inclusive, so all the periods created or modified until the end of the `updated_to` will be included in the results
+          description: Query the periods that created or modified until the date `updated_to` (format `YYYY-MM-DD`). It is inclusive, so all the periods created or modified until the end of the `updated_to` will be included in the results
           schema:
             type: string
             format: date
